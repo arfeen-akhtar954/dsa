@@ -42,6 +42,52 @@ def insertHead(head, value):
     head=newNode
     return head
     
+def insertTail(head, val):
+    newNode=Node(val)
+    if head is None:
+        head=newNode
+        return head
+    temp=head
+    while temp.next is not None:
+        temp=temp.next
+    temp.next=newNode
+    return head
+
+def insertkth(head, value, k):
+    newNode=Node(value)
+    if head is None:
+        return None
+    if k==1:
+        newNode.next=head
+        return head
+    temp=head
+    for i in range(k-2):
+        temp=temp.next
+    newNode.next=temp.next
+    temp.next=newNode
+    return head
+
+def insertbeforeX(head, value, X):
+    if head is None:
+        return None
+    
+    newNode=Node(value)
+
+    if head.data==X:
+        newNode.next=head
+        return newNode
+    
+    temp=head
+    while temp.next is not None and temp.next.data != X:
+        temp=temp.next
+    if temp.next is None:
+        return head
+    
+    newNode.next=temp.next
+    temp.next=newNode
+
+    return head
+
 def deleteValue(head, X):
     if head is None:
         return None
@@ -69,5 +115,6 @@ third=Node(30)
 head.next=second
 second.next=third
 
-head=insertHead(head,5)
+print(traversal(head))
+head=insertbeforeX(head,90, 50)
 print(traversal(head))
